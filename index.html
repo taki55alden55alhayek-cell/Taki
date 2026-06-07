@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رند لسانك بتحبيني؟ ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Tahoma,sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ffdce8,#fff4ed);
+overflow:hidden;
+}
+
+.card{
+width:380px;
+background:white;
+border-radius:30px;
+padding:30px;
+text-align:center;
+box-shadow:0 15px 40px rgba(0,0,0,.1);
+}
+
+.cat{
+font-size:90px;
+margin-bottom:10px;
+}
+
+h1{
+font-size:36px;
+color:#ff4f8b;
+margin-bottom:20px;
+}
+
+#loveMeter{
+font-size:24px;
+font-weight:bold;
+color:#ff4f8b;
+margin-bottom:25px;
+}
+
+.buttons{
+display:flex;
+justify-content:center;
+gap:20px;
+}
+
+button{
+border:none;
+border-radius:25px;
+padding:15px 35px;
+font-size:24px;
+cursor:pointer;
+transition:.3s;
+}
+
+#yes{
+background:#ff4f8b;
+color:white;
+box-shadow:0 8px 20px rgba(255,79,139,.3);
+}
+
+#no{
+background:#e0e0e0;
+}
+
+#message{
+display:none;
+}
+
+.result{
+font-size:55px;
+font-weight:bold;
+color:#ff4f8b;
+animation:pop 1s;
+}
+
+.sub{
+font-size:22px;
+margin-top:15px;
+color:#666;
+}
+
+@keyframes pop{
+from{
+opacity:0;
+transform:scale(.5);
+}
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+
+.particle{
+position:fixed;
+pointer-events:none;
+font-size:35px;
+animation:explode 3s forwards;
+}
+
+@keyframes explode{
+
+0%{
+opacity:1;
+transform:
+translate(0,0)
+scale(0);
+}
+
+100%{
+opacity:0;
+transform:
+translate(var(--x),var(--y))
+rotate(720deg)
+scale(2.5);
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="cat">🐱💕🐱</div>
+
+<h1 id="question">
+رند لسانك بتحبيني؟ 🥰
+</h1>
+
+<div id="loveMeter">
+❤️ نسبة الحب: 0%
+</div>
+
+<div class="buttons">
+
+<button id="yes">إي</button>
+
+<button id="no">لا</button>
+
+</div>
+
+<div id="message"></div>
+
+</div>
+
+<script>
+
+const yesBtn =
+document.getElementById("yes");
+
+const noBtn =
+document.getElementById("no");
+
+const question =
+document.getElementById("question");
+
+const loveMeter =
+document.getElementById("loveMeter");
+
+const message =
+document.getElementById("message");
+
+const card =
+document.querySelector(".card");
+
+let clicks = 0;
+let size = 1;
+
+function moveNo(){
+
+const x =
+Math.random() *
+(window.innerWidth - 120);
+
+const y =
+Math.random() *
+(window.innerHeight - 80);
+
+noBtn.style.position="fixed";
+noBtn.style.left=x+"px";
+noBtn.style.top=y+"px";
+
+}
+
+noBtn.addEventListener(
+"mouseover",
+moveNo
+);
+
+noBtn.addEventListener(
+"touchstart",
+moveNo
+);
+
+yesBtn.addEventListener(
+"click",
+()=>{
+
+clicks++;
+
+size += 0.35;
+
+yesBtn.style.transform =
+`scale(${size})`;
+
+const percent =
+Math.min(clicks * 20,100);
+
+loveMeter.innerHTML =
+`❤️ نسبة الحب: ${percent}%`;
+
+card.animate(
+[
+{transform:"scale(1)"},
+{transform:"scale(1.03)"},
+{transform:"scale(1)"}
+],
+{
+duration:250
+}
+);
+
+if(clicks >= 5){
+
+document.querySelector(".cat")
+.style.display="none";
+
+question.style.display="none";
+
+loveMeter.style.display="none";
+
+yesBtn.style.display="none";
+
+noBtn.style.display="none";
+
+createExplosion();
+
+setTimeout(()=>{
+
+message.innerHTML=`
+
+<div class="result">
+❤️ وانا كمان ❤️
+</div>
+
+<div class="sub">
+🌹 كنت بعرف من البداية 🌹
+</div>
+
+`;
+
+message.style.display="block";
+
+},2200);
+
+}
+
+}
+);
+
+function createExplosion(){
+
+const emojis=[
+"🌹","🌷","🌸","🌺",
+"❤️","💕","💖","💘",
+"💞","🌹","🌸"
+];
+
+const centerX =
+window.innerWidth/2;
+
+const centerY =
+window.innerHeight/2;
+
+for(let i=0;i<120;i++){
+
+const particle =
+document.createElement("div");
+
+particle.className =
+"particle";
+
+particle.innerHTML =
+emojis[
+Math.floor(
+Math.random()*
+emojis.length
+)
+];
+
+particle.style.left =
+centerX+"px";
+
+particle.style.top =
+centerY+"px";
+
+particle.style.setProperty(
+"--x",
+(Math.random()*1600-800)
++"px"
+);
+
+particle.style.setProperty(
+"--y",
+(Math.random()*1600-800)
++"px"
+);
+
+document.body.appendChild(
+particle
+);
+
+setTimeout(()=>{
+particle.remove();
+},3000);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
